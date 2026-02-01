@@ -1,0 +1,65 @@
+productos = [
+    [1, "Arroz", 1.25],
+    [2, "Azúcar", 0.95],
+    [3, "Leche", 1.10]
+]
+
+def mostrar_productos():
+    print("\nLista de productos:")
+    for p in productos:
+        print(f"Código: {p[0]} | Nombre: {p[1]} | Precio: ${p[2]}")
+
+while True:
+    print("\n--- MENÚ ---")
+    print("1. Mostrar productos")
+    print("2. Agregar producto")
+    print("3. Buscar producto")
+    print("4. Eliminar producto")
+    print("5. Salir")
+
+    opcion = input("Elige una opción: ")
+
+    if opcion == "1":
+        mostrar_productos()
+
+    elif opcion == "2":
+        codigo = int(input("Ingrese el código: "))
+        nombre = input("Ingrese el nombre: ").capitalize()
+        precio = float(input("Ingrese el precio: "))
+
+        productos.append([codigo, nombre, precio])
+        print("Producto agregado correctamente")
+
+    elif opcion == "3":
+        buscar = input("Ingrese el nombre del producto: ").capitalize()
+        encontrado = False
+
+        for p in productos:
+            if p[1] == buscar:
+                print(f"Producto encontrado: {p}")
+                encontrado = True
+                break
+
+        if not encontrado:
+            print("❌ Producto no encontrado")
+
+    elif opcion == "4":
+        eliminar = input("Ingrese el nombre del producto a eliminar: ").capitalize()
+        eliminado = False
+
+        for p in productos:
+            if p[1] == eliminar:
+                productos.remove(p)
+                print("Producto eliminado correctamente")
+                eliminado = True
+                break
+
+        if not eliminado:
+            print("Producto no encontrado")
+
+    elif opcion == "5":
+        print("Saliendo del programa...")
+        break
+
+    else:
+        print("Opción inválida, intenta de nuevo")
